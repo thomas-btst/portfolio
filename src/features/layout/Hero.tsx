@@ -23,17 +23,14 @@ export function Hero() {
   return (
     <>
       <motion.div
-        className="relative grow flex flex-col items-center justify-center px-4 py-6 md:py-12 w-full"
+        className="relative grow min-h-0 flex flex-col items-center justify-center px-4 py-2 md:py-4 w-full h-full max-h-full overflow-hidden"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
         {/* 1:1 Aspect Ratio Container using native SVG viewBox scaling */}
-        <div className="relative w-full max-w-[500px] sm:max-w-[650px] md:max-w-[780px] lg:max-w-[850px] aspect-square flex items-center justify-center my-auto">
-          <svg
-            viewBox="0 0 500 500"
-            className="w-full h-full overflow-visible select-none"
-          >
+        <div className="relative w-full max-w-[500px] sm:max-w-[650px] md:max-w-[780px] lg:max-w-[850px] max-h-full aspect-square flex items-center justify-center my-auto">
+          <svg viewBox="0 0 500 500" className="w-full h-full overflow-visible select-none">
             {/* Desktop Computer Vector Artwork */}
             <image href={picture} x="0" y="0" width="500" height="500" />
 
@@ -97,5 +94,3 @@ export function Hero() {
     </>
   )
 }
-
-

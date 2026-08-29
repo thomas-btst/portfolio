@@ -33,9 +33,7 @@ export function ProjectCard({ project, isPair }: { project: ProjectType; isPair:
         <div className="lg:w-7/12 w-full flex flex-col justify-between space-y-4">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-50">
-                {project.name}
-              </h3>
+              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-50">{project.name}</h3>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">

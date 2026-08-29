@@ -3,13 +3,15 @@ import { TimelineStep } from '../features/Timeline'
 
 export const formations: TimelineStep[] = [
   {
-    title: "Ingénieur Logiciel",
+    title: 'Ingénieur Logiciel',
     place: 'IMT Atlantique, Nantes',
     link: 'https://www.imt-atlantique.fr/fr/formation/ingenieur-apprentissage/ingenierie-logicielle',
     date: '2025 - 2028',
     body: (
       <>
-        Formation d'ingénieur en alternance (<Bold>actuellement 1er de la promotion</Bold>). Spécialisation approfondie en <Bold>architecture, qualité logicielle</Bold>, <Bold>systèmes distribués</Bold>, <Bold>DevOps</Bold>, algorithmique avancée, systèmes d'exploitation et méthodologies agiles.
+        Formation d'ingénieur en alternance (<Bold>actuellement 1er de la promotion</Bold>). Spécialisation approfondie
+        en <Bold>architecture, qualité logicielle</Bold>, <Bold>systèmes distribués</Bold>, <Bold>DevOps</Bold>,
+        algorithmique avancée, systèmes d'exploitation et méthodologies agiles.
       </>
     ),
   },
@@ -20,7 +22,9 @@ export const formations: TimelineStep[] = [
     date: '2022 - 2025',
     body: (
       <>
-        Bachelor Universitaire de Technologie en alternance (<Bold>Major de promotion</Bold>). Acquisition de compétences solides en <Bold>développement d'applications</Bold>, conception logicielle, bases de données et gestion de projets informatiques.
+        Bachelor Universitaire de Technologie en alternance (<Bold>Major de promotion</Bold>). Acquisition de
+        compétences solides en <Bold>développement d'applications</Bold>, conception logicielle, bases de données et
+        gestion de projets informatiques.
       </>
     ),
   },
@@ -48,8 +52,8 @@ export const experiences: TimelineStep[] = [
       <>
         En tant que <Bold>Concepteur SI</Bold> chez Covéa, je participe à l'architecture et la conception de
         <Bold> systèmes d'information complexes à grande échelle</Bold>. J'assure la <Bold>coordination </Bold>
-        de tâches de bout en bout, la validation des livrables ainsi que le <Bold>pilotage de projets</Bold>,
-        notamment sur le volet budgétaire. Je réalise également du <Bold>support technique de niveau 2 </Bold>
+        de tâches de bout en bout, la validation des livrables ainsi que le <Bold>pilotage de projets</Bold>, notamment
+        sur le volet budgétaire. Je réalise également du <Bold>support technique de niveau 2 </Bold>
         et des <Bold>analyses d'infrastructure et de coûts</Bold> pour guider les décisions stratégiques.
       </>
     ),

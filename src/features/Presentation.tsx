@@ -102,24 +102,25 @@ export function Presentation() {
           </Paragraph>
           <Separator />
           <h2 className="text-lg font-bold">Recommandations</h2>
-          
+
           <Citation
             author="GOUVARY Elise"
             role="Tutrice d'alternance chez Covéa"
             pdfLink="/lettre_de_recommandation_covea.pdf"
           >
-            Je suis responsable d’applications informatiques chez Covéa et je suis la tutrice d’alternance de Thomas depuis septembre 2025.{' '}
+            Je suis responsable d’applications informatiques chez Covéa et je suis la tutrice d’alternance de Thomas
+            depuis septembre 2025.{' '}
             <CitationMore>
-              Je lui confie des travaux informatiques très variés, nécessitant des compétences techniques, de coordination, de pilotage, ainsi qu’une bonne compréhension fonctionnelle. Thomas est capable de traiter beaucoup de sujets en parallèle, il est très autonome et montre toujours une grande motivation quelles que soient les tâches confiées. Ses productions répondent bien à nos besoins, elles sont de qualité, car il sait bien creuser les problématiques.
+              Je lui confie des travaux informatiques très variés, nécessitant des compétences techniques, de
+              coordination, de pilotage, ainsi qu’une bonne compréhension fonctionnelle. Thomas est capable de traiter
+              beaucoup de sujets en parallèle, il est très autonome et montre toujours une grande motivation quelles que
+              soient les tâches confiées. Ses productions répondent bien à nos besoins, elles sont de qualité, car il
+              sait bien creuser les problématiques.
             </CitationMore>{' '}
             Je recommande vivement son profil, il saura s’intégrer grâce à son caractère sociable et son sérieux.
           </Citation>
 
-          <Citation
-            author="LESCOULIE Julien"
-            role="CEO de Dev-id"
-            pdfLink="/lettre_de_recommandation_devid.pdf"
-          >
+          <Citation author="LESCOULIE Julien" role="CEO de Dev-id" pdfLink="/lettre_de_recommandation_devid.pdf">
             C'est avec grand plaisir que je vous recommande vivement Thomas au sein votre entreprise.{' '}
             <CitationMore>
               Ayant eu le privilège de superviser ses précédents stages et alternances chez Dev-id, je peux attester de
@@ -136,7 +137,7 @@ export function Presentation() {
             </CitationMore>{' '}
             Thomas est une personne fiable, honnête et motivée.
           </Citation>
-          
+
           <div className="absolute h-full w-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 -top-8 -left-8" />
           <div className="absolute h-full w-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 -top-8 -right-8" />
         </div>

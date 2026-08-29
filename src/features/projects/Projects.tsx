@@ -8,16 +8,15 @@ import { ProjectCard } from './ProjectCard'
 export function Projects() {
   const [selected, setSelected] = useState<null | CompetenceKey>(null)
 
-  const filteredProjects = projects.filter(
-    (project) => selected === null || project.competencies.has(selected)
-  )
+  const filteredProjects = projects.filter((project) => selected === null || project.competencies.has(selected))
 
   return (
     <div className="flex flex-col space-y-8 items-center container mx-auto pb-12">
       <div className="flex flex-col items-center text-center space-y-5 mb-3">
         <Title>Projets</Title>
         <p className="text-gray-800 dark:text-gray-200 text-lg italic max-w-lg pt-2">
-          Découvrez une sélection de mes réalisations full-stack, d'applications mobiles, d'outils et de projets personnels.
+          Découvrez une sélection de mes réalisations full-stack, d'applications mobiles, d'outils et de projets
+          personnels.
         </p>
       </div>
 

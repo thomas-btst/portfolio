@@ -453,8 +453,10 @@ export const projects = new Array<ProjectValue>(
       </div>
     ),
   },
-).map(({ competencies, technologies, ...props }) => ({
-  ...props,
-  competencies: new Set(competencies),
-  technologies: new Set(technologies),
-})).sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0))
+)
+  .map(({ competencies, technologies, ...props }) => ({
+    ...props,
+    competencies: new Set(competencies),
+    technologies: new Set(technologies),
+  }))
+  .sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0))
