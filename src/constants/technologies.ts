@@ -1,4 +1,5 @@
 import springBoot from '../assets/technologies/spring_boot.png'
+import quarkus from '../assets/technologies/quarkus.svg'
 import nestJS from '../assets/technologies/nestjs.svg'
 import express from '../assets/technologies/express.svg'
 import laravel from '../assets/technologies/laravel.svg'
@@ -31,6 +32,7 @@ import go from '../assets/technologies/go.svg'
 
 export type TechnologyKey =
   | 'spring-boot'
+  | 'quarkus'
   | 'nestjs'
   | 'express'
   | 'laravel'
@@ -74,6 +76,12 @@ export const technologies: Record<TechnologyKey, TechnologyType> = {
     icon: springBoot,
     type: 'back-end',
     link: 'https://spring.io/projects/spring-boot',
+  },
+  quarkus: {
+    name: 'Quarkus',
+    icon: quarkus,
+    type: 'back-end',
+    link: 'https://quarkus.io/',
   },
   nestjs: {
     name: 'NestJS',

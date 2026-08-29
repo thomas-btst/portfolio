@@ -93,7 +93,7 @@ export function Profile() {
     >
       <div className="pb-1 flex justify-center gap-2 whitespace-normal text-center">
         <FormationBadge>Ingénieur Logiciel</FormationBadge>
-        <FormationBadge>BUT 3 Informatique</FormationBadge>
+        <FormationBadge>IMT Atlantique</FormationBadge>
       </div>
       <img
         src={profile}
@@ -105,7 +105,7 @@ export function Profile() {
         <span className="italic text-gray-700 dark:text-gray-300">Etudiant ingénieur en Informatique</span>
       </div>
       <div className="space-y-6">
-        <TechnologiesOverview technologyKeys={['spring-boot', 'nestjs', 'react', 'git', 'bash', 'mongodb']} />
+        <TechnologiesOverview technologyKeys={['spring-boot', 'quarkus', 'nestjs', 'react', 'docker', 'git']} />
         <ProjectsOverview />
       </div>
       <div className="pt-2">

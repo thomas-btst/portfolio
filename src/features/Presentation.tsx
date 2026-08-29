@@ -78,27 +78,23 @@ export function Presentation() {
           <Title>Bienvenue !</Title>
           <div className="text-gray-900 dark:text-gray-100 text-xl italic hidden sm:block">-</div>
           <div className="text-gray-800 dark:text-gray-200 text-lg italic">
-            Créatif. Passionné. Professionnel. Explorez mon portfolio.
+            Rigoureux. Passionné. Professionnel. Explorez mon portfolio.
           </div>
         </div>
 
         <div className="relative space-y-6">
           <Paragraph>
-            Bienvenue sur mon portfolio ! Je suis <Bold>Thomas BATISTA</Bold>, un étudiant en 3ème année de{' '}
-            <Bold>BUT Informatique</Bold> à l'IUT d'Arles et en alternance au sein de l'entreprise Dev-id située à
-            Marseille. Passionné par les mathématiques, le développement et les technologies numériques, je souhaite
-            intégrer une <Bold>école d'ingénieur en informatique</Bold> afin de renforcer mes compétences en
-            informatique et évoluer vers un rôle à fort impact dans le monde des nouvelles technologies.
+            Bienvenue sur mon portfolio ! Je suis <Bold>Thomas BATISTA</Bold>, étudiant ingénieur logiciel à{' '}
+            l'<Bold>IMT Atlantique</Bold> de Nantes et en alternance au sein du groupe <Bold>Covéa</Bold> en tant que{' '}
+            <Bold>Concepteur SI</Bold>. Diplômé du <Bold>BUT Informatique</Bold> (Major de promotion), je suis passionné
+            par l'architecture logicielle, les systèmes distribués, le développement et les nouvelles technologies.
           </Paragraph>
           <Paragraph>
-            Ma passion pour la logique et la résolution de problèmes complexes m'a orienté vers le développement{' '}
-            <Bold>back-end</Bold> d'applications (côté serveur). En paralèle, mon intérêt pour la cybersécurité m'a
-            amené à explorer le monde du <span className="italic">white hacking</span>, me permettant d'approfondir ma
-            compréhension de la sécurité des systèmes d'information et de la protection des données. Enfin,{' '}
-            <Bold>l'optimisation</Bold> est un domaine dans lequel j'excelle et que j'affectionne particulièrement.
-            C'est un secteur que je souhaiterais approfondir et en faire mon cœur de métier. C’est pourquoi je
-            m’intéresse de près à la <Bold>recherche</Bold> en informatique, un domaine que j’aimerais explorer après
-            mon <Bold>école d’ingénieur</Bold>.
+            Ma passion pour la logique et la résolution de problèmes complexes m'a orienté vers la conception et l'architecture
+            de <Bold>systèmes d'information</Bold>, l'optimisation et le développement <Bold>back-end</Bold>.
+            Par ailleurs, je m'intéresse de près aux systèmes distribués, au DevOps et aux méthodologies agiles.
+            Actuellement dans mon cursus d'ingénieur, je suis activement à la recherche d'un <Bold>stage à l'étranger de 3 à 5 mois</Bold>{' '}
+            entre <Bold>mai et septembre 2027</Bold> pour enrichir mon parcours international.
           </Paragraph>
           <Separator />
           <h2 className="text-lg font-bold">Recommandations</h2>
