@@ -84,17 +84,18 @@ export function Presentation() {
 
         <div className="relative space-y-6">
           <Paragraph>
-            Bienvenue sur mon portfolio ! Je suis <Bold>Thomas BATISTA</Bold>, étudiant ingénieur logiciel à{' '}
-            l'<Bold>IMT Atlantique</Bold> de Nantes et en alternance au sein du groupe <Bold>Covéa</Bold> en tant que{' '}
+            Bienvenue sur mon portfolio ! Je suis <Bold>Thomas BATISTA</Bold>, étudiant ingénieur logiciel à l'
+            <Bold>IMT Atlantique</Bold> de Nantes et en alternance au sein du groupe <Bold>Covéa</Bold> en tant que{' '}
             <Bold>Concepteur SI</Bold>. Diplômé du <Bold>BUT Informatique</Bold> (Major de promotion), je suis passionné
             par l'architecture logicielle, les systèmes distribués, le développement et les nouvelles technologies.
           </Paragraph>
           <Paragraph>
-            Ma passion pour la logique et la résolution de problèmes complexes m'a orienté vers la conception et l'architecture
-            de <Bold>systèmes d'information</Bold>, l'optimisation et le développement <Bold>back-end</Bold>.
-            Par ailleurs, je m'intéresse de près aux systèmes distribués, au DevOps et aux méthodologies agiles.
-            Actuellement dans mon cursus d'ingénieur, je suis activement à la recherche d'un <Bold>stage à l'étranger de 3 à 5 mois</Bold>{' '}
-            entre <Bold>mai et septembre 2027</Bold> pour enrichir mon parcours international.
+            Ma passion pour la logique et la résolution de problèmes complexes m'a orienté vers la conception et
+            l'architecture de <Bold>systèmes d'information</Bold>, l'optimisation et le développement{' '}
+            <Bold>back-end</Bold>. Par ailleurs, je m'intéresse de près aux systèmes distribués, au DevOps et aux
+            méthodologies agiles. Actuellement dans mon cursus d'ingénieur, je suis activement à la recherche d'un{' '}
+            <Bold>stage à l'étranger de 3 à 5 mois</Bold> entre <Bold>mai et septembre 2027</Bold> pour enrichir mon
+            parcours international.
           </Paragraph>
           <Separator />
           <h2 className="text-lg font-bold">Recommandations</h2>

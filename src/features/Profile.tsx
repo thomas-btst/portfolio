@@ -56,13 +56,13 @@ function TechnologiesOverview({ technologyKeys }: TechnologiesOverviewProps) {
 }
 
 function ProjectsOverview() {
-  const favorites = projects.filter((project) => project.favorite)
+  const favorites = projects.filter((project) => project.favorite).slice(0, 2)
   return (
     <Overview title="Projets" seeMore="/projects">
       <div className="flex justify-between space-x-3">
         {favorites.map((project, i) => (
-          <a
-            href={project.link}
+          <Link
+            to={`/projects/${project.id}`}
             key={i}
             className={`relative bg-gray-200 rounded-md aspect-video w-full flex group hover:scale-105 duration-200 transition-transform`}
           >
@@ -74,9 +74,11 @@ function ProjectsOverview() {
               />
             )}
             <span className="z-10 rounded-md bg-black bg-opacity-0 shadow-md group-hover:bg-opacity-40 w-full h-full flex items-center justify-center transition-colors duration-100">
-              <span className="opacity-0 group-hover:opacity-100 text-white">{project.name}</span>
+              <span className="opacity-0 group-hover:opacity-100 text-white text-center text-xs sm:text-sm font-semibold p-1">
+                {project.name}
+              </span>
             </span>
-          </a>
+          </Link>
         ))}
       </div>
     </Overview>

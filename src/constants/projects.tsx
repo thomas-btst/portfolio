@@ -2,12 +2,13 @@ import { CompetenceKey } from './competences'
 import { TechnologyKey } from './technologies'
 
 import flipSkateshopPicture from '../assets/projects/flip_skateshop/picture.png'
-import fjordDesktopPicture from '../assets/projects/fjord_desktop/picture.png'
+import astriaShellPicture from '../assets/projects/astria_shell/picture.png'
 import drinkyPicture from '../assets/projects/drinky/picture.png'
 import openglPicture from '../assets/projects/opengl/picture.png'
 import bookstorePicture from '../assets/projects/bookstore/picture.png'
 import petitPrincePicture from '../assets/projects/petit_prince/picture.jpg'
 import { List, Title } from '../components/ProjectComponents'
+import { Bold } from '../components/Bold'
 
 interface ProjectValue {
   id: string
@@ -20,7 +21,8 @@ interface ProjectValue {
   }
   favorite?: boolean
   link?: string
-  picture: string
+  githubLink?: string
+  picture?: string
   description: string
   page: JSX.Element
 }
@@ -36,9 +38,29 @@ export interface ProjectType {
   }
   favorite?: boolean
   link?: string
-  picture: string
+  githubLink?: string
+  picture?: string
   description: string
   page: JSX.Element
+}
+export function formatProjectDates(dates?: { begin: Date; end?: Date | false }): string | null {
+  if (!dates) return null
+
+  const formatSingle = (date: Date) => {
+    const monthStr = date.toLocaleDateString('fr-FR', { month: 'long' })
+    const capitalizedMonth = monthStr.charAt(0).toUpperCase() + monthStr.slice(1)
+    return `${capitalizedMonth} ${date.getFullYear()}`
+  }
+
+  if (dates.end === false) {
+    return `Depuis ${formatSingle(dates.begin)}`
+  }
+
+  if (dates.end instanceof Date) {
+    return `${formatSingle(dates.begin)} — ${formatSingle(dates.end)}`
+  }
+
+  return formatSingle(dates.begin)
 }
 
 export const projects = new Array<ProjectValue>(
@@ -48,64 +70,98 @@ export const projects = new Array<ProjectValue>(
     competencies: [1, 2],
     technologies: ['opengl', 'cpp', 'git'],
     dates: {
-      begin: new Date(2024, -1),
+      begin: new Date(2024, 0),
     },
     picture: openglPicture,
+    githubLink: 'https://github.com/thomas-btst/opengl-3d-demonstrator',
     description:
-      "Ce projet consistait à développer un démonstrateur pédagogique utilisant OpenGL afin d'illustrer divers concepts fondamentaux de la 3D.",
+      "Démonstrateur pédagogique et interactif 3D développé en C++17 avec OpenGL 3.3 (Core Profile), Dear ImGui, GLFW et GLM. Il illustre pas à pas les 5 étapes clés de la synthèse d'images 3D (Wireframe, Remplissage, Normales via Geometry Shader, Modèle d'illumination de Phong et Textures UV).",
     page: (
       <div>
-        <Title>
-          L'objectif était de fournir un outil interactif permettant d'explorer et de comprendre des notions telles que
-          :
-        </Title>
+        <Title>Décomposition pédagogique en 5 étapes clés de rendu 3D :</Title>
         <List>
-          <span>Chargement d'objets 3D (formats courants comme OBJ)</span>
-          <span>Calcul des normales pour un rendu correct des surfaces</span>
-          <span>Interpolation entre points et couleurs</span>
-          <span>Gestion de l'éclairage et des ombres</span>
-          <span>Application de textures sur des objets 3D</span>
+          <span>
+            <Bold>1. Structure Fil de fer (Wireframe Mesh) :</Bold> Chargement des sommets et affichage du maillage
+            triangulaire composant l'objet 3D.
+          </span>
+          <span>
+            <Bold>2. Remplissage des Triangles (Flat Shading) :</Bold> Remplissage des primitives géométriques avec une
+            couleur unie sans calcul de normales ni de lumière.
+          </span>
+          <span>
+            <Bold>3. Calcul & Affichage des Normales (Geometry Shader) :</Bold> Génération et visualisation vectorielle
+            des normales de surface en temps réel via un Geometry Shader GLSL dédié.
+          </span>
+          <span>
+            <Bold>4. Modèle d'Éclairage Dynamique (Phong) :</Bold> Calcul de l'illumination réaliste (composantes
+            Ambiante, Diffuse et Spéculaire) avec position du soleil et propriétés de réflectance ajustables.
+          </span>
+          <span>
+            <Bold>5. Placage de Textures (UV Mapping) :</Bold> Application de textures 2D sur les coordonnées UV du
+            maillage 3D.
+          </span>
+        </List>
+        <Title>Fonctionnalités & Interface GUI :</Title>
+        <List>
+          <span>
+            <Bold>Chargement de Modèles .OBJ & Primitives Procédurales :</Bold> Import de fichiers 3D (Dragon, Bunny,
+            Axe, Possum...) et génération procédurale de primitives (Sphère, Cube, Cylindre, Cône).
+          </span>
+          <span>
+            <Bold>Interface Graphique Interactive Dear ImGui :</Bold> Contrôle en temps réel des paramètres de lumière
+            (position du soleil, couleurs), des matériaux (brillance spéculaire) et basculement dynamique entre les 5
+            étapes pédagogiques.
+          </span>
+          <span>
+            <Bold>Caméra Orbitale Intelligente :</Bold> Caméra 3D interactive avec rotation orbitale fluide à la souris
+            et zoom ciblé sur l'objet.
+          </span>
+        </List>
+        <Title>Technologies utilisées :</Title>
+        <List>
+          <span>
+            <Bold>Langage & API Graphique :</Bold> C++17, OpenGL 3.3 (Core Profile)
+          </span>
+          <span>
+            <Bold>Bibliothèques & Tooling :</Bold> Dear ImGui (GUI), GLFW 3.3 (Fenêtrage/Événements), GLM (Mathématiques
+            3D), stb_image, glad, CMake
+          </span>
+          <span>
+            <Bold>Pipeline GLSL :</Bold> Multi-shaders (Vertex Shader, Geometry Shader, Fragment Shader)
+          </span>
         </List>
         <Title>Analyse et Démarche :</Title>
         <List>
           <span>
-            Exploration des besoins : Identifier les notions essentielles à illustrer et les outils à utiliser (OpenGL,
-            GLFW, GLM...)
+            <Bold>Approche Pédagogique :</Bold> Isoler chaque étape du pipeline de rendu pour permettre la compréhension
+            visuelle et intuitive des mathématiques de la 3D.
           </span>
-
-          <span>Conception et implémentation : Création d'une scène 3D avec des objets modifiables en temps réel</span>
-
-          <span>Optimisation et débogage : Ajustement des performances et correction des artefacts graphiques</span>
-
-          <span>Tests et validation : Assurer la clarté et la fluidité de l'affichage et des interactions</span>
+          <span>
+            <Bold>Gestion du GPU :</Bold> Manipulation directe des buffers VBO/VAO/EBO, compilation des shaders GLSL et
+            gestion du pipeline graphique moderne.
+          </span>
         </List>
         <Title>Montée en Compétence :</Title>
         <List>
-          <span>Maîtrise d'OpenGL et de ses concepts avancés (VBO, VAO, shaders)</span>
-
-          <span>Compréhension des modèles d'éclairage en 3D (Phong, Lambert)</span>
-
-          <span>Optimisation de rendu graphique et gestion de la pipeline GPU</span>
-
+          <span>Programmation graphique moderne en C++17 et OpenGL 3.3 Core Profile</span>
+          <span>Écriture de Shaders GLSL avancés (Vertex, Geometry et Fragment Shaders)</span>
+          <span>Intégration d'une GUI d'inspection en temps réel avec Dear ImGui et gestion de caméra orbitale</span>
           <span>
-            Manipulation de bibliothèques graphiques annexes (GLFW pour la gestion des fenêtres, GLM pour l'algèbre)
+            Mathématiques 3D : Matrices de projection/vue/modèle, calculs de normales et modèles d'illumination de Phong
           </span>
         </List>
         <Title>Difficultés Rencontrées :</Title>
         <List>
-          <span>Comprendre et implémenter la gestion des shaders</span>
-
-          <span>Gestion des performances et optimisation du rendu</span>
-
-          <span>Correction des problèmes d'affichage liés aux normales mal calculées</span>
-
-          <span>Manipulation des buffers et du pipeline graphique</span>
+          <span>
+            Création d'un Geometry Shader GLSL spécifique pour extraire et afficher visuellement les lignes de normales
+            à la surface du maillage
+          </span>
+          <span>Gestion des transformations matricielles pour la caméra orbitale interactive</span>
+          <span>Optimisation des allocations de mémoire GPU et du passage de données entre CPU et GPU</span>
         </List>
         <Title>Bilan et Perspectives :</Title>
-        Ce projet a été une excellente opportunité pour approfondir mes connaissances en programmation graphique. Il m'a
-        permis de développer une meilleure compréhension des bases du rendu 3D et d'OpenGL. Pour aller plus loin, une
-        évolution possible serait d'ajouter des effets avancés comme le rendu par ombrage différé, le post-traitement ou
-        encore l'intégration d'un moteur physique simple.
+        Ce projet a constitué une excellente base pour maîtriser les fondements de la synthèse d'images 3D et de la
+        programmation graphique bas niveau en C++.
       </div>
     ),
   },
@@ -115,7 +171,7 @@ export const projects = new Array<ProjectValue>(
     competencies: [1, 3],
     technologies: ['ionic', 'typescript', 'git'],
     dates: {
-      begin: new Date(2024, -1),
+      begin: new Date(2024, 2),
     },
     picture: petitPrincePicture,
     description:
@@ -187,9 +243,8 @@ export const projects = new Array<ProjectValue>(
     competencies: [1, 5],
     technologies: ['laravel', 'php', 'sql', 'tailwind', 'docker', 'git'],
     dates: {
-      begin: new Date(2024, -1),
+      begin: new Date(2024, 4),
     },
-    link: 'https://bookstore.thomas-batista.fr',
     picture: bookstorePicture,
     description: 'Ce projet consistait à développer un site web de vente en ligne de livres en utilisant Laravel.',
     page: (
@@ -270,56 +325,101 @@ export const projects = new Array<ProjectValue>(
       end: new Date(2025, 1),
     },
     favorite: true,
-    link: 'https://flip-skateshop.thomas-batista.fr',
+    githubLink: 'https://github.com/thomas-btst/flip_frontend',
     picture: flipSkateshopPicture,
     description:
-      'Ce projet consistait à développer une plateforme de vente en ligne de skateboards et de pièces détachées.',
+      'Flip Skateshop est une plateforme e-commerce full-stack moderne composée d’un backend réactif (Spring Boot 3, Kotlin Coroutines, WebFlux, MongoDB, MinIO) et d’un frontend React (TypeScript, Vite, TailwindCSS, Stripe, TanStack Query).',
     page: (
       <div>
-        <Title>Il comprend :</Title>
+        <Title>Fonctionnalités & Architecture globale :</Title>
         <List>
-          <span>Un backend en Spring Boot Kotlin</span>
-
-          <span>Un frontend en React TypeScript</span>
-
-          <span>Une authentification avec envoi de mails et réinitialisation de mot de passe</span>
-
-          <span>La génération et l'envoi de factures</span>
-
-          <span>Une gestion des paiements via Stripe</span>
+          <span>
+            <Bold>Backend réactif hautement performant :</Bold> Architecture 100% non-bloquante sous Spring Boot 3 &
+            Kotlin (WebFlux, Coroutines), base de données réactive MongoDB et stockage d'objets S3-compatible MinIO.
+          </span>
+          <span>
+            <Bold>Sécurité & Authentification JWT :</Bold> Système de jetons d'accès stateless et refresh tokens
+            tournants, validation par email, réinitialisation de mot de passe sécurisée, contrôle d'accès basé sur les
+            rôles (RBAC <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">ROLE_USER</code> /{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">ROLE_ADMIN</code>) et protection
+            contre le brute-force via Resilience4j (Rate Limiting).
+          </span>
+          <span>
+            <Bold>Commandes, Facturation & Paiement Stripe :</Bold> Intégration de l'API Stripe Checkout & Stripe
+            Elements, suivi du cycle de vie des commandes (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">PENDING</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">PAID</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">SHIPPED</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">DELIVERED</code>), génération
+            dynamique de factures HTML/PDF avec Thymeleaf et envoi automatique d'emails de confirmation
+            (JavaMailSender).
+          </span>
+          <span>
+            <Bold>Frontend e-commerce & Back-Office administrateur :</Bold> Single-Page Application React 18 /
+            TypeScript stylisée avec TailwindCSS, gestion de données serveur via TanStack Query, catalogue dynamique
+            (recherche et filtres multi-critères), et tableau de bord administrateur avec graphiques financiers
+            interactifs (Recharts).
+          </span>
+        </List>
+        <Title>Technologies utilisées :</Title>
+        <List>
+          <span>
+            <Bold>Backend :</Bold> Kotlin 2.0, Spring Boot 3 (WebFlux, Coroutines), Spring Security JWT, Resilience4j
+          </span>
+          <span>
+            <Bold>Frontend :</Bold> React 18, TypeScript, Vite, TailwindCSS, TanStack Query, Framer Motion, Recharts
+          </span>
+          <span>
+            <Bold>Stockage & Données :</Bold> MongoDB Reactive, MinIO S3 Object Storage
+          </span>
+          <span>
+            <Bold>Paiement & Services :</Bold> Stripe API & Elements, JavaMailSender, Thymeleaf PDF, Docker & Docker
+            Compose
+          </span>
         </List>
         <Title>Analyse et Démarche :</Title>
         <List>
-          <span>Développement de l’API backend : Création des endpoints REST avec Spring Boot</span>
-
-          <span>Conception du frontend : Intégration des interfaces en React TypeScript</span>
-
           <span>
-            Mise en place de l’authentification : Système de connexion sécurisé avec récupération de mot de passe
+            <Bold>Conception réactive :</Bold> Traitement synchrone minimal pour garantir un haut débit et une
+            réactivité maximale sur les requêtes à forte charge.
           </span>
-
-          <span>Gestion des paiements : Intégration de Stripe pour un paiement fluide et sécurisé</span>
+          <span>
+            <Bold>Séparation nette des responsabilités :</Bold> Architecture découplée avec une API REST documentée et
+            un frontend autonome.
+          </span>
+          <span>
+            <Bold>Gestion complète du cycle de vie e-commerce :</Bold> De la découverte du produit jusqu'à la livraison
+            et la génération automatisée de factures.
+          </span>
+          <span>
+            <Bold>Seeder de données réelles :</Bold> Intégration de JavaFaker pour peupler dynamiquement la base de
+            données lors des démonstrations.
+          </span>
         </List>
         <Title>Montée en Compétence :</Title>
         <List>
-          <span>Développement backend avec Spring Boot en Kotlin</span>
-
-          <span>Gestion d’un projet full-stack avec React et TypeScript</span>
-
-          <span>Sécurisation des paiements en ligne et envoi automatisé de factures</span>
+          <span>Maîtrise du paradigme réactif (Reactive Streams, Spring WebFlux) et des Coroutines Kotlin</span>
+          <span>Intégration d'un système de paiement sécurisé en production avec Webhooks & Stripe Elements</span>
+          <span>
+            Mise en place d'un stockage d'objets Cloud S3 (MinIO) et de la génération dynamique de documents PDF
+          </span>
+          <span>Développement d'interfaces d'administration avec métriques financières et visuels graphiques</span>
         </List>
         <Title>Difficultés Rencontrées :</Title>
         <List>
-          <span>Intégration de Stripe pour les paiements</span>
-
-          <span>Sécurisation des transactions et des informations utilisateurs</span>
-
-          <span>Synchronisation entre le backend et le frontend</span>
+          <span>
+            Gestion des états asynchrones et non-bloquants entre MongoDB Reactive, Spring Security et les Coroutines
+          </span>
+          <span>
+            Synchronisation des événements de paiement Stripe avec le changement d'état des commandes et la délivrance
+            des factures
+          </span>
+          <span>Gestion du cache et réconciliation d'état frontend/backend via TanStack Query</span>
         </List>
         <Title>Bilan et Perspectives :</Title>
-        Ce projet m’a permis de renforcer mes compétences en architecture logicielle full-stack et en gestion des
-        transactions en ligne. Une amélioration future pourrait inclure un système de recommandations basé sur les
-        préférences des utilisateurs.
+        Flip Skateshop constitue une démonstration complète d'une application e-commerce d'entreprise moderne et
+        évolutive. Le projet permet de mettre en valeur une maîtrise globale de l'écosystème full-stack, de la sécurité
+        jusqu'au déploiement conteneurisé sous Docker.
       </div>
     ),
   },
@@ -329,7 +429,7 @@ export const projects = new Array<ProjectValue>(
     competencies: [1, 3],
     technologies: ['javascript', 'sass', 'git'],
     dates: {
-      begin: new Date(2023, -1),
+      begin: new Date(2023, 8),
     },
     link: 'https://drinky.thomas-batista.fr',
     picture: drinkyPicture,
@@ -385,71 +485,312 @@ export const projects = new Array<ProjectValue>(
     ),
   },
   {
-    id: 'fjord_desktop',
-    name: 'Fjord Desktop',
+    id: 'astria_shell',
+    name: 'Astria Shell',
     competencies: [1, 2, 3],
     technologies: ['gtk', 'bash', 'typescript', 'sass', 'git', 'nix'],
     dates: {
-      begin: new Date(2023, -1),
+      begin: new Date(2023, 10),
       end: false,
     },
     favorite: true,
-    picture: fjordDesktopPicture,
-    description: 'Fjord Desktop est un environnement de bureau personnalisé basé sur Hyprland.',
+    picture: astriaShellPicture,
+    githubLink: 'https://github.com/thomas-btst/astria-shell',
+    description:
+      'Astria Shell est un shell de bureau élégant et modulaire pour compositeurs Wayland (Hyprland, Niri, Mango), développé avec AGS (Astal) v2, GTK4, TypeScript et SCSS, packagé avec Nix Flakes.',
     page: (
       <div>
         <Title>
-          Ce projet personnel avait pour objectif de créer une interface fluide et ergonomique en développant :
+          Ce projet personnel a pour objectif de concevoir un environnement de bureau modulaire, réactif et hautement
+          personnalisable sous Linux :
         </Title>
         <List>
-          <span>Une barre des tâches interactive</span>
-
-          <span>Un lanceur d’applications performant</span>
-
-          <span>Divers outils d’automatisation pour optimiser l’utilisation quotidienne du système</span>
+          <span>
+            <Bold>Barre de statut dynamique :</Bold> Détection automatique du compositeur (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">XDG_CURRENT_DESKTOP</code> pour
+            Hyprland, Niri, Mango), gestionnaires d'espaces de travail isolés par écran, Quick Menu interactif (Audio,
+            Wi-Fi, Bluetooth, Batterie, System Tray SNI) et horloge.
+          </span>
+          <span>
+            <Bold>Centre de notifications & OSD réactifs :</Bold> Système de notifications intégré basé sur{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">AstalNotifd</code> (prise en compte du
+            mode plein écran, animations fluides) et indicateurs à l'écran (OSD) interactifs pour le volume et la
+            luminosité.
+          </span>
+          <span>
+            <Bold>Menu de session (Power Menu) & Daemons d'arrière-plan :</Bold> Overlay plein écran avec navigation
+            clavier complète (flèches et raccourcis Vim{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">h/j/k/l</code>), accompagné de daemons
+            autonomes (surveillance batterie, gestion automatique de luminosité, pause média MPRIS automatique sur
+            changement de sortie audio, inhibiteur de veille).
+          </span>
+          <span>
+            <Bold>Architecture & Déploiement Nix :</Bold> Architecture TypeScript/GTK4 avec stylisme SCSS modulaire
+            (thèmes Sombre, Clair, Nordic) et packaging reproductible via Nix Flakes & Home Manager.
+          </span>
         </List>
         <Title>Technologies utilisées :</Title>
         <List>
-          <span>Hyprland (window manager dynamique)</span>
-
-          <span>AGS (Aylurs GTK Shell) pour le développement des interfaces graphiques</span>
-
-          <span>Bash & Python pour les scripts d’automatisation</span>
+          <span>
+            <Bold>Framework GUI :</Bold> AGS v2 (Aylur's GTK Shell / Astal) & GTK4
+          </span>
+          <span>
+            <Bold>Langages & Stylisme :</Bold> TypeScript / TSX & SCSS modulaire
+          </span>
+          <span>
+            <Bold>Packaging & Environnement :</Bold> Nix Flakes (multi-architecture x86_64 / aarch64) & Home Manager
+          </span>
+          <span>
+            <Bold>Services & IPC :</Bold> D-Bus, MPRIS, WirePlumber, NetworkManager, Bluez
+          </span>
         </List>
         <Title>Analyse et Démarche :</Title>
         <List>
-          <span>Exploration des besoins : Définition des fonctionnalités essentielles pour une interface fluide</span>
-
-          <span>Conception et développement : Création d’une interface graphique ergonomique avec AGS</span>
-
-          <span>Automatisation des tâches : Intégration de scripts pour améliorer l’expérience utilisateur</span>
-
-          <span>Optimisation et personnalisation : Ajustement des performances et du rendu visuel</span>
+          <span>
+            <Bold>Abstractions multi-compositeurs :</Bold> Conception d'une couche d'abstraction unifiée capable
+            d'interagir nativement avec l'IPC de Hyprland, Niri et Mango.
+          </span>
+          <span>
+            <Bold>Architecture événementielle :</Bold> Utilisation des signaux GObject et D-Bus pour réagir en temps
+            réel aux événements système sans scrutation (polling).
+          </span>
+          <span>
+            <Bold>Expérience utilisateur soignée :</Bold> Intégration de raccourcis clavier ergonomiques (Vim-bindings)
+            et d'animations fluides pour le menu de session et le centre de notifications.
+          </span>
+          <span>
+            <Bold>Reproductibilité :</Bold> Déclaration de la configuration système et utilisateur sous forme de Nix
+            Flake pour un déploiement déterministe.
+          </span>
         </List>
         <Title>Montée en Compétence :</Title>
         <List>
-          <span>Personnalisation avancée d’un environnement Linux</span>
-
-          <span>Développement d’interfaces graphiques avec AGS et GTK</span>
-
-          <span>Gestion et configuration d’un window manager dynamique</span>
-
-          <span>Automatisation des tâches avec scripts Bash et Python</span>
+          <span>Maîtrise des composants graphiques GTK4 et du framework Astal (AGS v2) en TypeScript</span>
+          <span>Programmation système et intégration avec les protocoles Wayland et bus D-Bus</span>
+          <span>Création de daemons autonomes en arrière-plan pour la gestion d'énergie et le contrôle média</span>
+          <span>Packaging et gestion de configuration déclarative avec Nix Flakes</span>
         </List>
         <Title>Difficultés Rencontrées :</Title>
         <List>
-          <span>Compréhension du fonctionnement interne d’Hyprland</span>
-
-          <span>Développement d’une barre des tâches dynamique et réactive</span>
-
-          <span>Gestion de la compatibilité avec différents logiciels et configurations matérielles</span>
-
-          <span>Optimisation de la consommation des ressources pour garantir la fluidité du système</span>
+          <span>
+            Gestion de la rétrocompatibilité et du comportement différencié selon le compositeur Wayland actif
+          </span>
+          <span>
+            Synchronisation des états audio D-Bus et mise en pause automatique lors du débranchement de récepteurs audio
+          </span>
+          <span>Adaptation de l'exclusivité d'affichage et du layout lors des basculements en mode plein écran</span>
         </List>
         <Title>Bilan et Perspectives :</Title>
-        Ce projet m’a permis de mieux comprendre le fonctionnement interne des environnements de bureau sous Linux. Une
-        évolution envisageable serait d’intégrer une gestion avancée des notifications, un tableau de bord interactif ou
-        encore une synchronisation cloud pour la configuration utilisateur.
+        Astria Shell est devenu un composant central de mon workflow quotidien sous Linux. Le projet continue d'évoluer
+        avec l'ajout de nouveaux modules, l'optimisation continue des performances et une intégration encore plus
+        poussée dans l'écosystème NixOS.
+      </div>
+    ),
+  },
+  {
+    id: 'hometrustd',
+    name: 'HomeTrust Daemon',
+    competencies: [1, 2, 3],
+    technologies: ['go', 'nix', 'bash', 'git'],
+    dates: {
+      begin: new Date(2026, 7),
+      end: false,
+    },
+    favorite: true,
+    githubLink: 'https://github.com/thomas-btst/hometrustd',
+    description:
+      "HomeTrust Daemon est un daemon Linux écrit en Go qui surveille la connectivité réseau via NetworkManager (D-Bus système) et gère l'inhibition automatique de mise en veille (D-Bus session) selon les réseaux Wi-Fi de confiance.",
+    page: (
+      <div>
+        <Title>
+          Ce projet système a pour objectif de sécuriser et automatiser la gestion de la mise en veille des machines
+          Linux :
+        </Title>
+        <List>
+          <span>
+            <Bold>Surveillance réseau NetworkManager :</Bold> Connexion au bus D-Bus système (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">dbus.ConnectSystemBus</code>) pour
+            écouter en temps réel l'état des interfaces réseau et valider les BSSIDs des réseaux Wi-Fi de confiance.
+          </span>
+          <span>
+            <Bold>Inhibition automatique de la mise en veille :</Bold> Interconnexion avec le bus D-Bus session (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">dbus.ConnectSessionBus</code>) pour
+            poser ou lever automatiquement des verrous d'inhibition de mise en veille lors des déplacements de la
+            machine.
+          </span>
+          <span>
+            <Bold>CLI & Journalisation structurée :</Bold> Interface en ligne de commande développée avec Cobra (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">spf13/cobra</code>) et émission de
+            logs structurés haute performance via{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">log/slog</code>.
+          </span>
+          <span>
+            <Bold>Packaging NixOS :</Bold> Création d'un paquet Nix réutilisable (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">package.nix</code> via{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">buildGoModule</code>) pour un
+            déploiement déclaratif sur NixOS.
+          </span>
+        </List>
+        <Title>Technologies utilisées :</Title>
+        <List>
+          <span>
+            <Bold>Langage & Runtime :</Bold> Go (Golang)
+          </span>
+          <span>
+            <Bold>Communication inter-processus :</Bold> D-Bus (System Bus & Session Bus via{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">godbus/dbus</code>)
+          </span>
+          <span>
+            <Bold>Services & Framework CLI :</Bold> NetworkManager, Cobra CLI (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">spf13/cobra</code>),{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">log/slog</code>
+          </span>
+          <span>
+            <Bold>Packaging :</Bold> Nix (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">package.nix</code>)
+          </span>
+        </List>
+        <Title>Analyse et Démarche :</Title>
+        <List>
+          <span>
+            <Bold>Programmation système événementielle :</Bold> Écoute directe des signaux D-Bus sans polling passif
+            afin de préserver les ressources processeur et la batterie.
+          </span>
+          <span>
+            <Bold>Robustesse & Traitement d'erreurs :</Bold> Fermeture propre des connexions D-Bus, gestion du contexte
+            d'exécution et validation des paramètres réseau.
+          </span>
+          <span>
+            <Bold>Architecture modulaire :</Bold> Découpage propre entre le moniteur réseau, l'inhibiteur de mise en
+            veille et la boucle principale du daemon.
+          </span>
+        </List>
+        <Title>Montée en Compétence :</Title>
+        <List>
+          <span>Développement de daemons et services d'arrière-plan système sous Linux en Go</span>
+          <span>Maîtrise du protocole D-Bus (bus système et bus session) avec Go</span>
+          <span>Création d'interfaces en ligne de commande paramétrables et ergonomiques</span>
+          <span>Gestion de la configuration déclarative Nix pour les modules Go</span>
+        </List>
+        <Title>Difficultés Rencontrées :</Title>
+        <List>
+          <span>
+            Interfaçage simultané avec le bus D-Bus système (NetworkManager) et le bus session (freedesktop
+            ScreenSaver/Power)
+          </span>
+          <span>Gestion des déconnexions réseau inopinées et réinitialisation propre des états d'inhibition</span>
+        </List>
+        <Title>Bilan et Perspectives :</Title>
+        HomeTrust Daemon est un composant léger et efficace utilisé quotidiennement pour automatiser la sécurité et le
+        verrouillage système selon l'environnement réseau.
+      </div>
+    ),
+  },
+  {
+    id: 'go_std_http_framework',
+    name: 'Go Std HTTP Framework',
+    competencies: [1, 2, 5],
+    technologies: ['go', 'docker', 'git'],
+    dates: {
+      begin: new Date(2026, 7),
+      end: false,
+    },
+    favorite: true,
+    githubLink: 'https://github.com/thomas-btst/go-std-http-framework',
+    description:
+      'Un framework HTTP léger, performant et sans dépendance de routeur externe pour Go, construit sur la bibliothèque standard (net/http Go 1.22+), avec validation DTO, pipeline de middleware et Clean Architecture.',
+    page: (
+      <div>
+        <Title>
+          Ce projet de framework a pour objectif d'offrir une expérience de développement moderne tout en s'appuyant à
+          100% sur le routeur natif Go :
+        </Title>
+        <List>
+          <span>
+            <Bold>Routeur Natif Go 1.22+ & Method Helpers :</Bold> Exploitation des patterns dynamiques de{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">net/http.ServeMux</code> avec helpers
+            de routage fluides (<code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">GET</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">POST</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">PUT</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">DELETE</code>) et sous-routeurs
+            groupés.
+          </span>
+          <span>
+            <Bold>Pipeline de Middleware à 2 Niveaux :</Bold> Support séparé des middlewares globaux (Logging structuré{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">log/slog</code>, CORS configurable,
+            interception centralisée d'erreurs) et des middlewares spécifiques par route.
+          </span>
+          <span>
+            <Bold>Contexte Ergonomique & Validation DTO :</Bold>{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">web.Context</code> encapsulant les
+            requêtes avec décodage JSON, extraction typée des paramètres d'URL et validation automatique des structures
+            via <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">go-playground/validator</code>.
+          </span>
+          <span>
+            <Bold>Arrêt Propre (Graceful Shutdown) & Clean Architecture :</Bold> Serveur HTTP encapsulé interceptant les
+            signaux OS (<code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">SIGINT/SIGTERM</code>)
+            pour une fermeture propre, accompagné d'une architecture en couches (Handlers, Services avec hachage{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">bcrypt</code>, Repositories).
+          </span>
+        </List>
+        <Title>Technologies utilisées :</Title>
+        <List>
+          <span>
+            <Bold>Langage & Standard Lib :</Bold> Go 1.22+ (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">net/http</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">log/slog</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">context</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">sync</code>)
+          </span>
+          <span>
+            <Bold>Validation & Sécurité :</Bold>{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">go-playground/validator/v10</code>,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">golang.org/x/crypto/bcrypt</code>
+          </span>
+          <span>
+            <Bold>Architecture :</Bold> Clean Architecture (Domain, DTOs, Handlers, Middlewares, Services, Repositories)
+          </span>
+        </List>
+        <Title>Analyse et Démarche :</Title>
+        <List>
+          <span>
+            <Bold>Zéro dépendance de routage externe :</Bold> Démontrer la puissance et la réactivité des nouvelles
+            fonctionnalités de routage de la bibliothèque standard Go.
+          </span>
+          <span>
+            <Bold>Performance et lisibilité :</Bold> Conception d'une API intuitive sans sacrifier la légèreté et les
+            performances d'exécution de Go.
+          </span>
+          <span>
+            <Bold>Template de référence :</Bold> Structuration en packages réutilisables permettant d'initier rapidement
+            de nouvelles APIs REST prêtes pour la production.
+          </span>
+        </List>
+        <Title>Montée en Compétence :</Title>
+        <List>
+          <span>Conception de frameworks HTTP réutilisables en Go</span>
+          <span>
+            Maîtrise des paquets récents de la bibliothèque standard Go (
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">net/http</code> Go 1.22+,{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">log/slog</code>)
+          </span>
+          <span>Implémentation de pipelines de middleware et de gestionnaires d'erreurs réutilisables</span>
+          <span>Application des principes de Clean Architecture en Go</span>
+        </List>
+        <Title>Difficultés Rencontrées :</Title>
+        <List>
+          <span>
+            Conception d'une abstraction{' '}
+            <code className="text-sm bg-purple-100 dark:bg-zinc-800 px-1 rounded">web.Context</code> fluide n'impactant
+            pas les performances du serveur
+          </span>
+          <span>
+            Chaînage propre des middlewares sans générer d'allocations mémoire superflues sur le tas (heap allocations)
+          </span>
+        </List>
+        <Title>Bilan et Perspectives :</Title>
+        Ce projet sert de template de référence pour mes développements d'APIs REST légères en Go, garantissant une
+        architecture propre et des temps de réponse ultra-rapides.
       </div>
     ),
   },

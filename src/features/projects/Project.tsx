@@ -1,12 +1,16 @@
-import { faArrowLeft, faGlobe } from '@fortawesome/free-solid-svg-icons'
+import { faArrowLeft, faCalendarAlt, faGlobe } from '@fortawesome/free-solid-svg-icons'
+import { faGithub } from '@fortawesome/free-brands-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { motion } from 'framer-motion'
 import { IconButton } from '../../components/IconButton'
 import { Title } from '../../components/Title'
-import { ProjectType } from '../../constants/projects'
+import { formatProjectDates, ProjectType } from '../../constants/projects'
 import { technologies } from '../../constants/technologies'
 import { TechnologyButton } from '../technologies/TechnologyButton'
 
 export function Project({ project }: { project: ProjectType }) {
+  const formattedDate = formatProjectDates(project.dates)
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -17,6 +21,13 @@ export function Project({ project }: { project: ProjectType }) {
       <div className="flex flex-col items-center text-center space-y-4">
         <Title>{project.name}</Title>
 
+        {formattedDate && (
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/50">
+            <FontAwesomeIcon icon={faCalendarAlt} className="size-3.5" />
+            <span>{formattedDate}</span>
+          </div>
+        )}
+
         <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
           {[...project.technologies.keys()].map((technKey) => (
             <TechnologyButton key={technKey} techno={technologies[technKey]} />
@@ -24,9 +35,11 @@ export function Project({ project }: { project: ProjectType }) {
         </div>
       </div>
 
-      <div className="w-full relative overflow-hidden rounded-2xl bg-gray-50 dark:bg-zinc-900/60 p-4 border border-gray-100 dark:border-zinc-800 flex justify-center shadow-md">
-        <img src={project.picture} alt={project.name} className="max-h-96 object-contain rounded-lg shadow-sm" />
-      </div>
+      {project.picture && (
+        <div className="w-full relative overflow-hidden rounded-2xl bg-gray-50 dark:bg-zinc-900/60 p-4 border border-gray-100 dark:border-zinc-800 flex justify-center shadow-md">
+          <img src={project.picture} alt={project.name} className="max-h-96 object-contain rounded-lg shadow-sm" />
+        </div>
+      )}
 
       <div className="w-full bg-white dark:bg-zinc-800/90 rounded-2xl p-6 sm:p-10 shadow-xl border border-gray-100 dark:border-zinc-700/60 space-y-6">
         <p className="text-gray-700 dark:text-gray-200 text-base sm:text-lg leading-relaxed font-medium">
@@ -42,6 +55,11 @@ export function Project({ project }: { project: ProjectType }) {
         {project.link && (
           <IconButton icon={faGlobe} to={project.link} target="_blank">
             Démo en ligne
+          </IconButton>
+        )}
+        {project.githubLink && (
+          <IconButton icon={faGithub} to={project.githubLink} target="_blank">
+            Voir sur GitHub
           </IconButton>
         )}
         <IconButton icon={faArrowLeft} to="/projects">

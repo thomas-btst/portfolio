@@ -1,5 +1,4 @@
-import { faEnvelope, faFlag, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons'
-import { faLinkedin } from '@fortawesome/free-brands-svg-icons'
+import { faEnvelope, faFlag, faPhone } from '@fortawesome/free-solid-svg-icons'
 import { motion } from 'framer-motion'
 import { Title } from '../components/Title'
 import { ContactForm } from '../features/contact/ContactForm'
@@ -43,7 +42,7 @@ export function ContactPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.15, ease: 'easeOut' }}
-          className="sm:col-span-2 lg:col-span-4 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-zinc-700/60"
+          className="sm:col-span-2 lg:col-span-3 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-zinc-700/60"
         >
           <iframe
             className="w-full outline-none border-0 block"

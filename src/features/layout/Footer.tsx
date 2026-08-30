@@ -7,7 +7,9 @@ export function Footer() {
       >
         Certaines images utilisées proviennent de storyset sur Freepik
       </a>
-      <div className="text-sm text-gray-600 dark:text-gray-300">© {new Date().getFullYear()} Thomas BATISTA. Tous droits réservés.</div>
+      <div className="text-sm text-gray-600 dark:text-gray-300">
+        © {new Date().getFullYear()} Thomas BATISTA. Tous droits réservés.
+      </div>
     </div>
   )
 }
