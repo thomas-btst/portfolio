@@ -25,7 +25,7 @@ export function Bar({ routes }: { routes: { pth: string; name: string }[] }) {
   return (
     <header className="flex flex-col lg:flex-row space-y-10 lg:space-y-0 relative justify-between items-center py-4 px-4 mb-3 lg:mb-0 select-none">
       {/* Logo & Name */}
-      <div className="flex justify-between w-full lg:w-fit space-x-3">
+      <div className="flex justify-between lg:justify-start w-full lg:w-auto lg:flex-1 space-x-3">
         <Link to="/" className="flex items-center gap-x-2">
           <img src={profile} alt="Profil" className="mx-2 w-10 aspect-square object-cover rounded-md" />
           <span className="text-lg font-semibold">Thomas BATISTA</span>
@@ -34,7 +34,7 @@ export function Bar({ routes }: { routes: { pth: string; name: string }[] }) {
       </div>
 
       {/* Navigation Links */}
-      <nav>
+      <nav className="flex lg:flex-1 justify-center">
         <ul className="flex flex-col lg:flex-row space-y-4 lg:space-y-0 gap-x-6 items-center">
           {routes.map((route, i) => (
             <li key={i}>
@@ -57,7 +57,7 @@ export function Bar({ routes }: { routes: { pth: string; name: string }[] }) {
       </nav>
 
       {/* Social Media Icons */}
-      <div className="items-center gap-x-5 hidden lg:flex">
+      <div className="items-center gap-x-5 hidden lg:flex lg:flex-1 lg:justify-end">
         <ul className="flex space-x-3">
           {links.map((link, i) => (
             <li
