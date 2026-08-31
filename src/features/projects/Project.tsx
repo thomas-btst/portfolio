@@ -7,9 +7,11 @@ import { Title } from '../../components/Title'
 import { formatProjectDates, ProjectType } from '../../constants/projects'
 import { technologies } from '../../constants/technologies'
 import { TechnologyButton } from '../technologies/TechnologyButton'
+import { useTranslation } from 'react-i18next'
 
 export function Project({ project }: { project: ProjectType }) {
-  const formattedDate = formatProjectDates(project.dates)
+  const { t, i18n } = useTranslation()
+  const formattedDate = formatProjectDates(project.dates, i18n.language, t)
 
   return (
     <motion.div
@@ -54,16 +56,16 @@ export function Project({ project }: { project: ProjectType }) {
       <div className="flex flex-wrap items-center justify-center gap-6 pt-4">
         {project.link && (
           <IconButton icon={faGlobe} to={project.link} target="_blank">
-            Démo en ligne
+            {t('projects.onlineDemo')}
           </IconButton>
         )}
         {project.githubLink && (
           <IconButton icon={faGithub} to={project.githubLink} target="_blank">
-            Voir sur GitHub
+            {t('projects.viewGithub')}
           </IconButton>
         )}
         <IconButton icon={faArrowLeft} to="/projects">
-          Retour aux projets
+          {t('projects.backToProjects')}
         </IconButton>
       </div>
     </motion.div>

@@ -3,34 +3,35 @@ import { motion } from 'framer-motion'
 import { Title } from '../components/Title'
 import { ContactForm } from '../features/contact/ContactForm'
 import { ContactItem } from '../features/contact/ContactItem'
+import { useTranslation } from 'react-i18next'
 
 export function ContactPage() {
+  const { t } = useTranslation()
+
   return (
     <section className="container mx-auto flex flex-col mt-4 max-w-5xl px-4 pb-12">
       <div className="flex flex-col items-center text-center space-y-5 mb-5">
-        <Title>Me contacter</Title>
-        <p className="text-gray-800 dark:text-gray-200 text-lg italic max-w-lg pt-2">
-          Une opportunité, un projet ou une question ? N'hésitez pas à me contacter.
-        </p>
+        <Title>{t('contact.title')}</Title>
+        <p className="text-gray-800 dark:text-gray-200 text-lg italic max-w-lg pt-2">{t('contact.subtitle')}</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-4">
         <ContactItem
-          title="Pays"
-          text="France"
+          title={t('contact.country')}
+          text={t('contact.countryValue')}
           icon={faFlag}
           target="_blank"
           href="https://maps.app.goo.gl/PaWsMLj1gVu4Yznv5"
         />
         <ContactItem
-          title="Téléphone"
+          title={t('contact.phone')}
           text="+33 7 82 71 33 11"
           icon={faPhone}
           href="tel:+33782713311"
           copyText="+33782713311"
         />
         <ContactItem
-          title="Email"
+          title={t('contact.email')}
           text="thomas.batista@outlook.fr"
           icon={faEnvelope}
           href="mailto:thomas.batista@outlook.fr"

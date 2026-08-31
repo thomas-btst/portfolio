@@ -6,9 +6,11 @@ import { IconButton } from '../../components/IconButton'
 import { formatProjectDates, ProjectType } from '../../constants/projects'
 import { technologies } from '../../constants/technologies'
 import { TechnologyButton } from '../technologies/TechnologyButton'
+import { useTranslation } from 'react-i18next'
 
 export function ProjectCard({ project, isPair }: { project: ProjectType; isPair: boolean }) {
-  const formattedDate = formatProjectDates(project.dates)
+  const { t, i18n } = useTranslation()
+  const formattedDate = formatProjectDates(project.dates, i18n.language, t)
   const hasPicture = Boolean(project.picture)
 
   return (
@@ -27,7 +29,7 @@ export function ProjectCard({ project, isPair }: { project: ProjectType; isPair:
             {project.favorite && (
               <div className="absolute top-3 left-3 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 z-10 shadow-sm">
                 <FontAwesomeIcon icon={faStar} className="size-3 text-amber-500" />
-                <span>Coup de cœur</span>
+                <span>{t('projects.featured')}</span>
               </div>
             )}
             <img
@@ -46,7 +48,7 @@ export function ProjectCard({ project, isPair }: { project: ProjectType; isPair:
                 {!hasPicture && project.favorite && (
                   <div className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm">
                     <FontAwesomeIcon icon={faStar} className="size-3 text-amber-500" />
-                    <span>Coup de cœur</span>
+                    <span>{t('projects.featured')}</span>
                   </div>
                 )}
               </div>
@@ -72,16 +74,16 @@ export function ProjectCard({ project, isPair }: { project: ProjectType; isPair:
           <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-gray-100 dark:border-zinc-700/50">
             {project.link && (
               <IconButton icon={faGlobe} to={project.link} target="_blank">
-                Démo
+                {t('projects.demo')}
               </IconButton>
             )}
             {project.githubLink && (
               <IconButton icon={faGithub} to={project.githubLink} target="_blank">
-                GitHub
+                {t('projects.github')}
               </IconButton>
             )}
             <IconButton icon={faArrowRight} to={project.id}>
-              En savoir plus
+              {t('projects.learnMore')}
             </IconButton>
           </div>
         </div>

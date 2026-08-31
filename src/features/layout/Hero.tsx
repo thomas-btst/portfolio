@@ -4,9 +4,11 @@ import { useEffect, useState } from 'react'
 import picture from '../../assets/desktop computer-bro.svg'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 
 export function Hero() {
   const [top, setTop] = useState(true)
+  const { t } = useTranslation()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,10 +54,10 @@ export function Hero() {
                 {/* Main Content: Title & Subtitle */}
                 <div className="flex flex-col items-end space-y-2 text-right px-2">
                   <h1 className="text-3xl font-black text-white leading-snug tracking-tight drop-shadow-md">
-                    De la conception à la réalisation
+                    {t('hero.title')}
                   </h1>
                   <p className="text-md font-semibold text-purple-200 tracking-wide drop-shadow-xs">
-                    Ingénieur en informatique
+                    {t('hero.subtitle')}
                   </p>
                 </div>
 
@@ -65,13 +67,13 @@ export function Hero() {
                     href="#presentation"
                     className="px-5 py-2.5 bg-white text-purple-900 hover:bg-purple-100 hover:text-purple-950 font-extrabold text-sm rounded-lg shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 text-nowrap flex items-center justify-center"
                   >
-                    Me découvrir
+                    {t('hero.about')}
                   </a>
                   <Link
                     to="/contact"
                     className="px-5 py-2.5 border-2 border-white text-white hover:bg-white/20 font-extrabold text-sm rounded-lg shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 text-nowrap flex items-center justify-center"
                   >
-                    Me contacter
+                    {t('hero.contact')}
                   </Link>
                 </div>
               </div>
@@ -87,7 +89,7 @@ export function Hero() {
       >
         <span className="absolute inset-0 bg-white blur-xl opacity-50 dark:opacity-20"></span>
         <div className="animate-bounce flex flex-col text-lg text-black dark:text-white font-bold items-center relative z-20">
-          <p className="mb-2 text-sm">Découvrir</p>
+          <p className="mb-2 text-sm">{t('hero.discover')}</p>
           <FontAwesomeIcon icon={faChevronDown} className="size-4 text-black dark:text-white" />
         </div>
       </a>

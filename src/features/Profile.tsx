@@ -7,8 +7,10 @@ import { IconButton } from '../components/IconButton'
 import { faDownload } from '@fortawesome/free-solid-svg-icons'
 import { Underline } from '../components/Underline'
 import { technologies, TechnologyKey } from '../constants/technologies'
-import { projects } from '../constants/projects'
+import { getProjects } from '../constants/projects'
 import { TechnologyButton } from './technologies/TechnologyButton'
+import { useTranslation } from 'react-i18next'
+import { Language } from '../constants/translations'
 
 type OverviewProps = PropsWithChildren<{
   title: string
@@ -28,13 +30,15 @@ function FormationBadge({ children }: PropsWithChildren) {
 }
 
 function Overview({ title, children, seeMore }: OverviewProps) {
+  const { t } = useTranslation()
+
   return (
     <div className="w-full flex flex-col space-y-4">
       <div className="flex justify-between items-center">
         <h2 className="font-bold text-gray-900 dark:text-gray-100 text-lg">{title}</h2>
         <Underline>
           <Link to={seeMore} className="text-purple-800 dark:text-purple-200 text-sm">
-            Voir plus
+            {t('profile.seeMore')}
           </Link>
         </Underline>
       </div>
@@ -44,8 +48,10 @@ function Overview({ title, children, seeMore }: OverviewProps) {
 }
 
 function TechnologiesOverview({ technologyKeys }: TechnologiesOverviewProps) {
+  const { t } = useTranslation()
+
   return (
-    <Overview title="Technologies" seeMore="/technologies">
+    <Overview title={t('profile.technologies')} seeMore="/technologies">
       <div className="flex flex-wrap justify-center gap-4">
         {technologyKeys.map((technoKey) => (
           <TechnologyButton key={technoKey} techno={technologies[technoKey]} />
@@ -56,9 +62,13 @@ function TechnologiesOverview({ technologyKeys }: TechnologiesOverviewProps) {
 }
 
 function ProjectsOverview() {
-  const favorites = projects.filter((project) => project.favorite).slice(0, 2)
+  const { t, i18n } = useTranslation()
+  const lang: Language = i18n.language.startsWith('en') ? 'en' : 'fr'
+  const projectsList = getProjects(lang)
+  const favorites = projectsList.filter((project) => project.favorite).slice(0, 2)
+
   return (
-    <Overview title="Projets" seeMore="/projects">
+    <Overview title={t('profile.projects')} seeMore="/projects">
       <div className="flex justify-between space-x-3">
         {favorites.map((project, i) => (
           <Link
@@ -86,6 +96,8 @@ function ProjectsOverview() {
 }
 
 export function Profile() {
+  const { t } = useTranslation()
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 200 }}
@@ -94,7 +106,7 @@ export function Profile() {
       className="flex flex-col items-center bg-white dark:bg-zinc-800 bg-opacity-75 pt-4 pb-8 px-14 min-w-96 shadow-md space-y-7 rounded-lg text-nowrap"
     >
       <div className="pb-1 flex justify-center gap-2 whitespace-normal text-center">
-        <FormationBadge>Ingénieur Logiciel</FormationBadge>
+        <FormationBadge>{t('profile.engineer')}</FormationBadge>
         <FormationBadge>IMT Atlantique</FormationBadge>
       </div>
       <img
@@ -104,7 +116,7 @@ export function Profile() {
       />
       <div className="flex flex-col items-center space-y-1">
         <h2 className="text-2xl font-bold text-gray-950 dark:text-gray-50">Thomas BATISTA</h2>
-        <span className="italic text-gray-700 dark:text-gray-300">Etudiant ingénieur en Informatique</span>
+        <span className="italic text-gray-700 dark:text-gray-300">{t('profile.subtitle')}</span>
       </div>
       <div className="space-y-6">
         <TechnologiesOverview technologyKeys={['spring-boot', 'quarkus', 'nestjs', 'react', 'docker', 'git']} />
@@ -112,7 +124,7 @@ export function Profile() {
       </div>
       <div className="pt-2">
         <IconButton to="/cv.pdf" target="_blank" icon={faDownload}>
-          Télécharger mon CV
+          {t('profile.downloadCv')}
         </IconButton>
       </div>
     </motion.div>

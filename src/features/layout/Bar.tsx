@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { IconProp } from '@fortawesome/fontawesome-svg-core'
 import profile from '../../assets/profile.jpg'
 import { ThemeToggle } from '../ThemeToggle'
+import { LanguageToggle } from '../LanguageToggle'
 import { HTMLAttributeAnchorTarget } from 'react'
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
 
@@ -12,7 +13,7 @@ export function Bar({ routes }: { routes: { pth: string; name: string }[] }) {
 
   const links = Array<[IconProp, string, string, HTMLAttributeAnchorTarget?]>(
     [faGithub, 'GitHub', 'https://github.com/thomas-btst', '_blank'],
-    [faLinkedin, 'LinkedIn', 'https://fr.linkedin.com/in/thomas-batista', '_blank'],
+    [faLinkedin, 'LinkedIn', 'https://www.linkedin.com/in/thomas-batista', '_blank'],
     [faEnvelopeOpen, 'Email', 'mailto:thomas.batista@outlook.fr'],
     [faFileLines, 'CV', '/cv.pdf', '_blank'],
   ).map((link) => ({
@@ -30,7 +31,10 @@ export function Bar({ routes }: { routes: { pth: string; name: string }[] }) {
           <img src={profile} alt="Profil" className="mx-2 w-10 aspect-square object-cover rounded-md" />
           <span className="text-lg font-semibold">Thomas BATISTA</span>
         </Link>
-        <div className="lg:hidden">{<ThemeToggle />}</div>
+        <div className="lg:hidden flex items-center gap-2">
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
       </div>
 
       {/* Navigation Links */}
@@ -56,8 +60,8 @@ export function Bar({ routes }: { routes: { pth: string; name: string }[] }) {
         </ul>
       </nav>
 
-      {/* Social Media Icons */}
-      <div className="items-center gap-x-5 hidden lg:flex lg:flex-1 lg:justify-end">
+      {/* Social Media Icons & Controls */}
+      <div className="items-center gap-x-4 hidden lg:flex lg:flex-1 lg:justify-end">
         <ul className="flex space-x-3">
           {links.map((link, i) => (
             <li
@@ -70,7 +74,8 @@ export function Bar({ routes }: { routes: { pth: string; name: string }[] }) {
             </li>
           ))}
         </ul>
-        {<ThemeToggle />}
+        <LanguageToggle />
+        <ThemeToggle />
       </div>
     </header>
   )
