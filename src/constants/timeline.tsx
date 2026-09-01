@@ -209,6 +209,3 @@ export function getExperiences(lang: Language): TimelineStep[] {
     },
   ]
 }
-
-export const formations = getFormations('fr')
-export const experiences = getExperiences('fr')

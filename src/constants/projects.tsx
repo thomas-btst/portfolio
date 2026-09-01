@@ -1331,5 +1331,3 @@ export function getProjects(lang: Language = 'fr'): ProjectType[] {
     }))
     .sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0))
 }
-
-export const projects = getProjects('fr')
