@@ -31,20 +31,37 @@ function CitationMore({ children }: PropsWithChildren) {
   const [show, setShow] = useState(false)
   const { t } = useTranslation()
 
-  return (
-    <button
-      className="hover:underline text-justify"
-      title={show ? t('presentation.showLess') : t('presentation.showMore')}
-      onClick={() => setShow(!show)}
-    >
-      {show ? (
-        children
-      ) : (
+  if (!show) {
+    return (
+      <button
+        type="button"
+        className="hover:underline cursor-pointer inline"
+        title={t('presentation.showMore')}
+        onClick={() => setShow(true)}
+      >
         <Bold>
           <span className="mx-1 text-purple-500">[...]</span>
         </Bold>
-      )}
-    </button>
+      </button>
+    )
+  }
+
+  return (
+    <span
+      role="button"
+      tabIndex={0}
+      className="hover:underline cursor-pointer inline"
+      title={t('presentation.showLess')}
+      onClick={() => setShow(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          setShow(false)
+        }
+      }}
+    >
+      {children}
+    </span>
   )
 }
 
