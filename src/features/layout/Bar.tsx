@@ -2,7 +2,7 @@ import { faEnvelopeOpen, faFileLines } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { Link, useLocation } from 'react-router-dom'
 import { IconProp } from '@fortawesome/fontawesome-svg-core'
-import profile from '../../assets/profile.jpg'
+import profile from '../../assets/profile.webp'
 import { ThemeToggle } from '../ThemeToggle'
 import { LanguageToggle } from '../LanguageToggle'
 import { HTMLAttributeAnchorTarget } from 'react'
@@ -28,7 +28,13 @@ export function Bar({ routes }: { routes: { pth: string; name: string }[] }) {
       {/* Logo & Name */}
       <div className="flex justify-between lg:justify-start w-full lg:w-auto lg:flex-1 space-x-3">
         <Link to="/" className="flex items-center gap-x-2">
-          <img src={profile} alt="Profil" className="mx-2 w-10 aspect-square object-cover rounded-md" />
+          <img
+            src={profile}
+            alt="Profil"
+            loading="lazy"
+            decoding="async"
+            className="mx-2 w-10 aspect-square object-cover rounded-md"
+          />
           <span className="text-lg font-semibold">Thomas BATISTA</span>
         </Link>
         <div className="lg:hidden flex items-center gap-2">

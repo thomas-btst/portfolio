@@ -39,7 +39,13 @@ export function Project({ project }: { project: ProjectType }) {
 
       {project.picture && (
         <div className="w-full relative overflow-hidden rounded-2xl bg-gray-50 dark:bg-zinc-900/60 p-4 border border-gray-100 dark:border-zinc-800 flex justify-center shadow-md">
-          <img src={project.picture} alt={project.name} className="max-h-96 object-contain rounded-lg shadow-sm" />
+          <img
+            src={project.picture}
+            alt={project.name}
+            loading="lazy"
+            decoding="async"
+            className="max-h-96 object-contain rounded-lg shadow-sm"
+          />
         </div>
       )}
 

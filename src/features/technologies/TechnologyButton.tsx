@@ -10,6 +10,8 @@ export function TechnologyButton({ techno }: TechnologyButtonProps) {
       <img
         src={techno.icon}
         alt={techno.name}
+        loading="lazy"
+        decoding="async"
         className="w-8 h-8 transition-transform duration-200 group-hover/techno:scale-110 group-hover/techno:-translate-y-1 object-contain"
       />
       <div

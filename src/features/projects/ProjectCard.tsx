@@ -36,6 +36,8 @@ export function ProjectCard({ project, isPair }: { project: ProjectType; isPair:
               className="object-contain max-h-64 w-full rounded-lg shadow-sm"
               src={project.picture}
               alt={project.name}
+              loading="lazy"
+              decoding="async"
             />
           </div>
         )}

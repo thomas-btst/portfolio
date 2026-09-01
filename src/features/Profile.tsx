@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Badge } from '../components/Badge'
 import { PropsWithChildren } from 'react'
 import { motion } from 'framer-motion'
-import profile from '../assets/profile.jpg'
+import profile from '../assets/profile.webp'
 import { IconButton } from '../components/IconButton'
 import { faDownload } from '@fortawesome/free-solid-svg-icons'
 import { Underline } from '../components/Underline'
@@ -80,6 +80,8 @@ function ProjectsOverview() {
               <img
                 alt={project.name}
                 src={project.picture}
+                loading="lazy"
+                decoding="async"
                 className="absolute left-0 top-0 w-full h-full object-cover rounded-md"
               />
             )}
@@ -112,6 +114,8 @@ export function Profile() {
       <img
         src={profile}
         alt="Profil"
+        loading="lazy"
+        decoding="async"
         className="aspect-square size-40 rounded-xl transition shadow-md border border-gray-200"
       />
       <div className="flex flex-col items-center space-y-1">
