@@ -1,15 +1,25 @@
-import { NotFound } from './pages/NotFound'
+import { lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { Layout } from './features/layout/Layout'
-import { ContactPage } from './pages/ContactPage'
-import { HomePage } from './pages/HomePage'
-import { CareerPage } from './pages/CareerPage'
-import { ProjectsPage } from './pages/ProjectsPage'
-import { TechnologiesPage } from './pages/TechnologiesPage'
 import { ThemeProvider } from './contexts/ThemeProvider'
-import { ProjectPage } from './pages/ProjectPage'
+
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })))
+const CareerPage = lazy(() => import('./pages/CareerPage').then((m) => ({ default: m.CareerPage })))
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })))
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })))
+const TechnologiesPage = lazy(() => import('./pages/TechnologiesPage').then((m) => ({ default: m.TechnologiesPage })))
+const ProjectPage = lazy(() => import('./pages/ProjectPage').then((m) => ({ default: m.ProjectPage })))
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
+
+function PageLoader() {
+  return (
+    <div className="flex items-center justify-center min-h-[40vh]">
+      <div className="w-8 h-8 border-4 border-purple-600 border-t-transparent rounded-full animate-spin" />
+    </div>
+  )
+}
 
 function AppRoutes() {
   const { t } = useTranslation()
@@ -23,16 +33,18 @@ function AppRoutes() {
 
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<Layout routes={pages} />}>
-          {pages.map((page, i) => (
-            <Route key={i} path={page.pth} element={<page.component />} />
-          ))}
-          <Route path="/projects/:projectId" element={<ProjectPage />} />
-          <Route path="technologies" element={<TechnologiesPage />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/" element={<Layout routes={pages} />}>
+            {pages.map((page, i) => (
+              <Route key={i} path={page.pth} element={<page.component />} />
+            ))}
+            <Route path="/projects/:projectId" element={<ProjectPage />} />
+            <Route path="technologies" element={<TechnologiesPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </Router>
   )
 }
