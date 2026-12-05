@@ -84,10 +84,16 @@ This project uses **ESLint** integrated with **Prettier** to maintain high code 
 - **ESLint**: Enforces TypeScript type-safety rules, React Hooks guidelines, and React Refresh rules.
 - **Prettier**: Formats code automatically (single quotes, 2 spaces indentation, no semicolons, 120 print width).
 
-To check code quality and automatically apply formatting fixes across the project, run:
+To check code quality across the project, run:
 
 ```bash
 npm run lint
+```
+
+To automatically fix linting and formatting issues, run:
+
+```bash
+npm run lint:fix
 ```
 
 ## Project Structure
